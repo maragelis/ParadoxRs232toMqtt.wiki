@@ -4,7 +4,7 @@ This project uses a wemos esp8266 to read events of the serial bus of any Parado
 
 The TX from the alarm panel is connected directly to wemos RX, I used  a voltage divider a 2.2KΩ and a  4.7kΩ resisters, seeing 
 as paradox serial bus is 5Vdc. 
-     Paradox SP   
+     Paradox SP Serial BUS   
        [-----|
         | 13V|        2.2KΩ
         | GRD|-------/\/\---|--------WEMOS GROUND
