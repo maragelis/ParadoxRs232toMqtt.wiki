@@ -1,18 +1,39 @@
 Welcome to the ParadoxRs232toMqtt wiki!
 
-This project uses a wemos esp8266 to read events of the serial bus of any Paradox alarm system and send it to Mqtt
+This project is still work in progress it uses a wemos esp8266 to read events of the serial bus of any Paradox alarm system and send it to Mqtt
 
 The TX from the alarm panel is connected directly to wemos RX, I used  a voltage divider a 2.2KΩ and a  4.7kΩ resisters, seeing 
 as paradox serial bus is 5Vdc. 
      Paradox SP Serial BUS   
-       [-----|     |-------------|
-        | 13V|     |   2.2KΩ     |
-        | GRD|-----|--/\/\--|    |-----WEMOS GROUND
-        | RX |        4.7ΚΩ |--------WEMOS RX
-        | TX |-------/\/\---|
+       [-----|    
+        | 13V|     
+        | GRD|  GRD of ESP
+        | RX |  TX of ESP
+        | TX |  RX of ESP
        [-----| 
-        
-        
+        * Beware ESP is not 5v tolerant on RX pin so use a voltage divider. 
+     (I have used some Chinese wemos clones without voltage divider directly connected to the panel without problems). 
+
+Controlling the panel is still work in progress:::.
+You will have to change the panel pc password to the current password of your panel. 
+Look for these two lines in the code
+   data1[10] = 0x12; //panel pc password digit 1 & 2
+   data1[11] = 0x45; //panel pc password digit 3 & 4
+
+if  your password is 6549 
+          data1[10] = 0x65;
+          data1[11] = 0x49;
+
+To control the panel send 
+    "0" which will Stay_Arm
+    "1"  which will Full_Arm
+    "2"  which will Sleep_Arm
+    "3"  which will Disarm
+    
+ to in topic. 
+
+
+The incoming message:
 The 37 byte message is broken down into a json message with "Event Group" and "Sub-group" 
 and one more dummy attribute which is the zone/partition label.
 
