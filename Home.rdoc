@@ -25,7 +25,8 @@ Controlling the panel is still work in progress:::.
 To control the panel send a json message to  /home/PARADOX4000/in
     {
      "password":"1234",
-     "Command":"Arm"
+     "Command":"Arm",
+     "Subcommand":"0"
     }
 
 password is the pc_password programmed (911 register). 
@@ -37,12 +38,19 @@ command can be any of the below values
     "1","Arm","ARM","arm"  which will Full_Arm
     "2","Sleep","SLEEP","sleep"  which will Sleep_Arm
     "3","Disarm","DISARM","disarm"  which will Disarm
+    "Bypass" , "BYPASS", "bypass" bypass zone needs Subcommand see below
     "99","disconnect" which will disconnect the controller from the panel
          (The controller disconnects every 15 sec and reconnects when needed 
             live events are still sent to mqtt)
 
     "setdate" set panel to current date (still needs work just for proof of concept)    
  
+Subcommand:
+      when arm,stay,sleep,disarm then Subcommand is partion "0" or "1" 
+                 (if you only use 1 partion send "0")
+      when bypass then Subcommand is ZONE 0-31 (0 index zone numbering)
+
+
 
 
 The incoming message: /home/PARADOX4000/out
