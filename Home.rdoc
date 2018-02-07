@@ -33,7 +33,7 @@ password is the pc_password programmed (911 register).
 (If you do not know the pc_password, default is 0000, you will need to ask you installer to change it)
   
 command can be any of the below values
-
+  Numbering schema is from Apple Homekit   
    "0","Stay","STAY","stay" which will Stay_Arm
     "1","Arm","ARM","arm"  which will Full_Arm
     "2","Sleep","SLEEP","sleep"  which will Sleep_Arm
