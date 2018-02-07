@@ -23,10 +23,10 @@ MQTT Topics are
 Controlling the panel is still work in progress:::.
 
 To control the panel send a json message to  /home/PARADOX4000/in
- {
+    {
      "password":"1234",
      "Command":"Arm"
-}
+    }
 
 password is the pc_password programmed (911 register). 
 (If you do not know the pc_password default is 0000 you will need to ask you installer to change it)
