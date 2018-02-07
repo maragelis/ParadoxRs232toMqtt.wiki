@@ -15,22 +15,28 @@ as paradox serial bus is 5Vdc.
      (I have used some Chinese wemos clones without voltage divider directly connected to the panel without problems). 
 
 Controlling the panel is still work in progress:::.
-You will have to change the panel pc password to the current password of your panel. 
-Look for these two lines in the code
-   data1[10] = 0x12; //panel pc password digit 1 & 2
-   data1[11] = 0x45; //panel pc password digit 3 & 4
 
-if  your password is 6549 
-          data1[10] = 0x65;
-          data1[11] = 0x49;
+To control the panel send a json message to /topic/in
+ {
+     "password":"1234",
+     "Command":"Arm"
+}
 
-To control the panel send 
-    "0" which will Stay_Arm
-    "1"  which will Full_Arm
-    "2"  which will Sleep_Arm
-    "3"  which will Disarm
-    
- to in topic. 
+password is the pc_password programmed (911 register). 
+(If you do not know the pc_password default is 0000 you will need to ask you installer to change it)
+  
+command can be any of the below values
+
+   "0","Stay","STAY","stay" which will Stay_Arm
+    "1","Arm","ARM","arm"  which will Full_Arm
+    "2","Sleep","SLEEP","sleep"  which will Sleep_Arm
+    "3","Disarm","DISARM","disarm"  which will Disarm
+    "99","disconnect" which will disconnect the controller from the panel
+         (The controller disconnects every 15 sec and reconnects when needed 
+            live events are still sent to mqtt)
+
+    "setdate" set panel to current date (still needs work just for proof of concept)    
+ 
 
 
 The incoming message:
