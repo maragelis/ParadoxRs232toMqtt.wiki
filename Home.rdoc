@@ -12,11 +12,17 @@ as paradox serial bus is 5Vdc.
         | TX |  RX of ESP
        [-----| 
         * Beware ESP is not 5v tolerant on RX pin so use a voltage divider. 
-     (I have used some Chinese wemos clones without voltage divider directly connected to the panel without problems). 
+     (I have used some Chinese wemos clones without voltage divider directly 
+                                connected to the panel without problems). 
+
+MQTT Topics are 
+     /home/PARADOX4000/out
+     /home/PARADOX4000/status
+     /home/PARADOX4000/in
 
 Controlling the panel is still work in progress:::.
 
-To control the panel send a json message to /topic/in
+To control the panel send a json message to  /home/PARADOX4000/in
  {
      "password":"1234",
      "Command":"Arm"
@@ -39,7 +45,7 @@ command can be any of the below values
  
 
 
-The incoming message:
+The incoming message: /home/PARADOX4000/out
 The 37 byte message is broken down into a json message with "Event Group" and "Sub-group" 
 and one more dummy attribute which is the zone/partition label.
 
