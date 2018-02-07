@@ -41,7 +41,7 @@ command can be any of the below values
     "Bypass" , "BYPASS", "bypass" bypass zone needs Subcommand see below
     "99","disconnect" which will disconnect the controller from the panel
          (The controller disconnects every 15 sec and reconnects when needed 
-            live events are still sent to mqtt)
+            live events are still sent to mqtt while the controller is disconnected)
 
     "setdate" set panel to current date (still needs work just for proof of concept)    
  
