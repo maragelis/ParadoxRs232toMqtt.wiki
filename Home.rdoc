@@ -12,6 +12,9 @@ as paradox serial bus is 5Vdc.
         | TX |  RX of ESP
        [-----| 
        I have used a cross connection to the esp
+
+https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/sp4000.jpg
+
 MQTT Topics are 
      /home/PARADOX4000/out
      /home/PARADOX4000/status
