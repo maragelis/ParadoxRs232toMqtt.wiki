@@ -11,10 +11,7 @@ as paradox serial bus is 5Vdc.
         | RX |  TX of ESP
         | TX |  RX of ESP
        [-----| 
-        * Beware ESP is not 5v tolerant on RX pin so use a voltage divider. 
-     (I have used some Chinese wemos clones without voltage divider directly 
-                                connected to the panel without problems). 
-
+       I have used a cross connection to the esp
 MQTT Topics are 
      /home/PARADOX4000/out
      /home/PARADOX4000/status
