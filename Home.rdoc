@@ -15,9 +15,9 @@ The TX from the alarm panel is connected directly to wemos RX
 https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/sp4000.jpg
 
 MQTT Topics are 
-     /home/PARADOX4000/out
-     /home/PARADOX4000/status
-     /home/PARADOX4000/in
+     /paradox/out
+     /paradox/status
+     /paradox/in
 
 Controlling the panel is still work in progress:::.
 
