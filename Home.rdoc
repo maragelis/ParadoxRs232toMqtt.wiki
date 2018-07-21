@@ -28,8 +28,8 @@ To control the panel send a json message to  /home/PARADOX4000/in
      "Subcommand":"0"
     }
 
-password is the pc_password programmed (911 register). 
-(If you do not know the pc_password, default is 0000, you will need to ask you installer to change it)
+password is the user code used to arm disarm the alarm system. 
+
   
 command can be any of the below values
   Numbering schema is from Apple Homekit   
