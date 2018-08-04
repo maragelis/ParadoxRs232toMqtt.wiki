@@ -6,16 +6,16 @@ Configuration.yaml
 alarm_control_panel:
 
 platform: manual_mqtt <br>
-state_topic: home/alarm
-command_topic: home/alarm/set
-pending_time: 20
-delay_time: 10
-trigger_time: 4
-disarmed:
-trigger_time: 0
-armed_home:
-pending_time: 0
-delay_time: 0
+state_topic: home/alarm <br>
+command_topic: home/alarm/set <br>
+pending_time: 20 <br>
+delay_time: 10 <br>
+trigger_time: 4 <br>
+disarmed: <br>
+trigger_time: 0 <br>
+armed_home: <br>
+pending_time: 0 <br>
+delay_time: 0 <br>
 
 
 Node red Flow 
