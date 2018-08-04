@@ -1,11 +1,11 @@
-Thanks to @JevonW for this 
+``Thanks to @JevonW for this 
 
 Home assistant can be implemented  using node red. 
 Configuration.yaml
 
 alarm_control_panel:
 
-platform: manual_mqtt
+platform: manual_mqtt <br>
 state_topic: home/alarm
 command_topic: home/alarm/set
 pending_time: 20
