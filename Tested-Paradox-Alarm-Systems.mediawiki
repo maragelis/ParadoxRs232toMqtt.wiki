@@ -5,3 +5,5 @@ Paradox SP6000 V4.0 (Working control and live events)
 Paradox SP65 @pilievwm (Working control and live events)
 
 Paradox MG5050 @JevonW (Working control and live events) Thanks for Hassio Config
+
+Paradox MG5000  rjduraocosta(Working control and live events)
