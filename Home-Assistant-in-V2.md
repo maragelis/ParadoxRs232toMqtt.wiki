@@ -4,7 +4,7 @@ paradoxdCTL/out/zoneX where x is zone number from 1-32
 
 paradoxdCTL/out/zoneX has value ON and OFF
 
-paradoxdCTL/out/state has values:
+paradoxdCTL/out/state has values:`br`
 
 disarmed
 armed_home
