@@ -1,8 +1,11 @@
 Set hassio flag to 1 :
 
 paradoxdCTL/out/zoneX where x is zone number from 1-32
+
 paradoxdCTL/out/zoneX has value ON and OFF
+
 paradoxdCTL/out/state has values:
+
 disarmed
 armed_home
 armed_away
