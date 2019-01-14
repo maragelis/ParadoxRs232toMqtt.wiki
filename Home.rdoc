@@ -9,8 +9,8 @@ The TX from the alarm panel is connected directly to wemos RX
        [-----|    
         | 13V|     
         | GRD|  GRD of ESP
-        | RX |  TX of ESP
-        | TX |  RX of ESP
+        | RX |  TX of D7
+        | TX |  RX of D8
        [-----| 
        I have used a cross connection to the esp
 
