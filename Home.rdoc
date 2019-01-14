@@ -4,7 +4,8 @@ This project is still work in progress it uses a wemos esp8266 to read events of
 
 Sending mqtt payload Trace=1 enables serial debug messages. Dont forget to turn off(Trace=0)
 
-The TX from the alarm panel is connected directly to wemos RX
+The TX from the alarm panel is connected to Wemos gpio13(D7)
+The RX from the alarm panel is connected to Wemos gpio15(D8)
 
        [-----|    
         | 13V|     
