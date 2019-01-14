@@ -35,16 +35,16 @@ password is the user code used to arm disarm the alarm system.
   
 command can be any of the below values
   Numbering schema is from Apple Homekit   
-   "0","Stay","STAY","stay" which will Stay_Arm
-    "1","Arm","ARM","arm"  which will Full_Arm
-    "2","Sleep","SLEEP","sleep"  which will Sleep_Arm
-    "3","Disarm","DISARM","disarm"  which will Disarm
-    "Bypass" , "BYPASS", "bypass" bypass zone needs Subcommand see below
-    "99","disconnect" which will disconnect the controller from the panel
+   "0","stay" which will Stay_Arm
+    "1","arm"  which will Full_Arm
+    "2","sleep"  which will Sleep_Arm
+    "3","disarm"  which will Disarm
+     "bypass" bypass zone needs Subcommand see below
+    
          (The controller disconnects every 15 sec and reconnects when needed 
             live events are still sent to mqtt while the controller is disconnected)
 
-    "setdate" set panel to current date (still needs work just for proof of concept)    
+    
  
 Subcommand:
       when arm,stay,sleep,disarm then Subcommand is partion "0" or "1" 
@@ -54,9 +54,10 @@ Subcommand:
 
 
 
-The incoming message: /home/PARADOX4000/out
+The incoming message: paradoxdCTL/in
 The 37 byte message is broken down into a json message with "Event Group" and "Sub-group" 
 and one more dummy attribute which is the zone/partition label.
+SEE Events.txt file for all events https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/Events.txt
 
 
 ((*== === Event Group Event - Group Description *))
