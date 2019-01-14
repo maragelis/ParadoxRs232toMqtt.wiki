@@ -14,7 +14,7 @@ The TX from the alarm panel is connected directly to wemos RX
        [-----| 
        I have used a cross connection to the esp
 
-https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/sp4000.jpg
+https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/sp4000a.jpg
 
 MQTT Topics are 
      /paradox/out
