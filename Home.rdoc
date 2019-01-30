@@ -41,6 +41,8 @@ command can be any of the below values
     "1","arm"  which will Full_Arm
     "2","sleep"  which will Sleep_Arm
     "3","disarm"  which will Disarm
+    "PGM_ON","PGMON" =  PGM on PGM id in subcommand 
+    "PGM_OFF","PGMOFF" = PGM OFF PGM id in subcommand 
      "bypass" bypass zone needs Subcommand see below
     
          (The controller disconnects every 15 sec and reconnects when needed 
@@ -52,7 +54,7 @@ Subcommand:
       when arm,stay,sleep,disarm then Subcommand is partion "0" or "1" 
                  (if you only use 1 partion send "0")
       when bypass then Subcommand is ZONE 0-31 (0 index zone numbering)
-
+      when PGM_ON or PGM_OFF Subcommand is PGM 0-31
 
 
 
