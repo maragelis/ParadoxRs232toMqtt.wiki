@@ -17,7 +17,7 @@ Sending mqtt payload OTA=1 enables OTA (over the air updates) OTA=0 (disable)
        [-----| 
        I have used a cross connection to the esp
 
-If you are using RX/TX of wemos just set Serial_Swap=0 in defines code
+If you are using RX/TX of wemos just set Serial_Swap to 0 in defines code
 
 https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/sp4000a.jpg
 
