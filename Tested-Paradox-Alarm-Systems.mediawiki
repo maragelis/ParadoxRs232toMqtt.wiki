@@ -1,5 +1,7 @@
 Paradox SP4000 v4.2 (Working control and live events)
 
+Paradox SP5500 @peterkexas (Working control from Home assistant and live events)
+
 Paradox SP6000 V4.0 (Working control and live events)
 
 Paradox SP7000 @tasosstr (Working control and live events)
