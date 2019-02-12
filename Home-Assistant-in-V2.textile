@@ -9,6 +9,7 @@ paradoxdCTL/out/state has values:
 disarmed
 armed_home
 armed_away
+armed_night
 triggered
 
 so in hassio
