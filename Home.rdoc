@@ -30,13 +30,13 @@ MQTT Topics are
 
 
 
-To control the panel send a payload /paradoxdCTL/in
+To control the panel send a payload to topic --> /paradoxdCTL/in
 
- Payload 
+ String Payload 
    Trace=1 enables trace on gpio D4 
    OTA=1 enables over the air updates 
 
- Json Payload template
+ JSON Payload template
     {
      "password":"1234",
      "Command":"arm",
