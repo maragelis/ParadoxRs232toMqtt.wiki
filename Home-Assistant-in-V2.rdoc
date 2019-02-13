@@ -1,0 +1,38 @@
+Setting hassio flag to 1 in define section:
+
+Topics enabled:
+ paradoxdCTL/hassio/ZoneX where x is zone number from 1-32
+ paradoxdCTL/hassio/ZoneX gives string values ON and OFF
+ paradoxdCTL/hassio/Arm gives string values:
+  disarmed
+  armed_home
+  armed_away
+  triggered
+
+In hassio:
+
+https://www.home-assistant.io/components/binary_sensor.mqtt/
+
+ binary_sensor:
+  platform: mqtt
+  name: "Window Contact Sensor"
+  state_topic: "paradoxdCTL/hassio/zone1"
+  qos: 0
+  device_class: motion
+
+  platform: mqtt
+  name: "DOOR Contact Sensor"
+  state_topic: "paradoxdCTL/hassio/zone2"
+  qos: 0
+  device_class: door
+
+https://www.home-assistant.io/components/alarm_control_panel.mqtt/
+
+ alarm_control_panel:
+  platform: mqtt
+  state_topic: "paradoxdCTL/hassio/Arm"
+  command_topic:”paradoxCTL/in”
+  payload_disarm: '{"password":"0000","Command":"disarm","Subcommand":"0"}'
+  payload_arm_night: '{"password":"0000","Command":"sleep","Subcommand":"0"}'
+  payload_arm_home: '{"password":"0000","Command":"stay","Subcommand":"0"}'
+  payload_arm_away: '{"password":"0000","Command":"arm","Subcommand":"0"}'
