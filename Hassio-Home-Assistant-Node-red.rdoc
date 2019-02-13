@@ -3,33 +3,22 @@
 Home assistant can be implemented  using node red. 
 Configuration.yaml
 
-alarm_control_panel:
-
-platform: manual_mqtt 
-
-state_topic: home/alarm 
-
-command_topic: home/alarm/set 
-
-pending_time: 20 
-
-delay_time: 10 
-
-trigger_time: 4 
-
-disarmed: 
-
-trigger_time: 0 
-
-armed_home:
-
-pending_time: 0 
-
-delay_time: 0 
+ alarm_control_panel:
+  platform: manual_mqtt 
+   state_topic: home/alarm 
+    command_topic: home/alarm/set 
+    pending_time: 20 
+    delay_time: 10 
+    trigger_time: 4 
+   disarmed: 
+    trigger_time: 0 
+   armed_home:
+    pending_time: 0 
+    delay_time: 0 
 
 
 Node red Flow 
-[
+ [
     {
         "id": "54669f5a.8edf4",
         "type": "tab",
@@ -632,4 +621,4 @@ Node red Flow
         "willQos": "0",
         "willPayload": ""
     }
-]
+ ]
