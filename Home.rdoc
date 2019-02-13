@@ -5,9 +5,9 @@ This project is still work in progress it uses a wemos esp8266 to read events of
 Sending mqtt payload Trace=1 enables serial1 debug on D4. Dont forget to turn off(Trace=0)
 Sending mqtt payload OTA=1 enables OTA (over the air updates) OTA=0 (disable)
 
-{The TX from the alarm panel is connected to Wemos gpio13(D7)}
+{The TX from the alarm panel is connected to Wemos RX ((*or*)) gpio13(D7)}
 
-{The RX from the alarm panel is connected to Wemos gpio15(D8)}
+{The RX from the alarm panel is connected to Wemos TX ((*or*)) gpio15(D8)}
 
        [-----|    
         | 13V|     
@@ -25,8 +25,9 @@ MQTT Topics are
      paradoxdCTL/out
      paradoxdCTL/status
      paradoxdCTL/in
-     paradoxdCTL/status/Arm
-     paradoxdCTL/status/Zone
+     paradoxdCTL/hassio/Arm
+     paradoxdCTL/hassio/Zone(x) where x 1-32 eg: paradoxdCTL/hassio/Zone1
+     paradoxdCTL/HomeKit
 
 To control the panel send a json message to  /paradox/in
     {
@@ -40,13 +41,15 @@ password is the user code used to arm disarm the alarm system.
   
 command can be any of the below values
   Numbering schema is from Apple Homekit   
-   "0","stay" which will Stay_Arm
+    "0","stay" which will Stay_Arm
     "1","arm"  which will Full_Arm
     "2","sleep"  which will Sleep_Arm
     "3","disarm"  which will Disarm
-    "PGM_ON","PGMON" =  PGM on PGM id in subcommand 
-    "PGM_OFF","PGMOFF" = PGM OFF PGM id in subcommand 
+    "PGM_ON","PGMON" =  PGM on, PGM id in subcommand 
+    "PGM_OFF","PGMOFF" = PGM OFF, PGM id in subcommand 
      "bypass" bypass zone needs Subcommand see below
+    "setdate" sends current date time to panel
+    "panelstatus" get status of panel eg battery, zones, armstatus, troubles.
     
          (The controller disconnects every 15 sec and reconnects when needed 
             live events are still sent to mqtt while the controller is disconnected)
@@ -58,7 +61,14 @@ Subcommand:
                  (if you only use 1 partion send "0")
       when bypass then Subcommand is ZONE 0-31 (0 index zone numbering)
       when PGM_ON or PGM_OFF Subcommand is PGM 0-31
-
+      when panelstatus Subcommand 0 
+                         * root["Timer_Loss"]=String(Timer_Loss);
+                         * root["PowerTrouble"]=String(PowerTrouble);
+*         root["ACFailureTrouble"]=String(ACFailureTroubleIndicator);
+*         root["TelephoneLineTrouble"]=String(TelephoneLineTroubleIndicator);
+*         root["PSUDCVoltage"]=String(PowerSupplyDCVoltageLevel);
+*         root["BatteryDCVoltage"]=String(BatteryDCVoltageLevel);
+*         root["BatteryTrouble"]=String(NoLowBatteryTroubleIndicator);
 
 
 The incoming message: paradoxdCTL/in
