@@ -1,9 +1,7 @@
-Welcome to the ParadoxRs232toMqtt wiki!
+== Welcome to the ParadoxRs232toMqtt wiki!
 
 This project is still work in progress it uses a wemos esp8266 to read events of the serial bus of any Paradox alarm system and send it to Mqtt, it also allows for typical control, arm,disarm,stay,sleep. 
 
-Sending mqtt payload Trace=1 enables serial1 debug on D4. Dont forget to turn off(Trace=0)
-Sending mqtt payload OTA=1 enables OTA (over the air updates) OTA=0 (disable)
 
 {The TX from the alarm panel is connected to Wemos RX ((*or*)) gpio13(D7)}
 
@@ -21,6 +19,7 @@ If you are using RX/TX of wemos just set Serial_Swap to 0 in defines code
 
 https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/sp4000a.jpg
 
+
 MQTT Topics are 
      paradoxdCTL/out
      paradoxdCTL/status
@@ -29,7 +28,15 @@ MQTT Topics are
      paradoxdCTL/hassio/Zone(x) where x 1-32 eg: paradoxdCTL/hassio/Zone1
      paradoxdCTL/HomeKit
 
-To control the panel send a json message to  /paradox/in
+
+
+To control the panel send a payload /paradoxdCTL/in
+
+ Payload 
+   Trace=1 enables trace on gpio D4 
+   OTA=1 enables over the air updates 
+
+ Json Payload template
     {
      "password":"1234",
      "Command":"arm",
@@ -82,19 +89,21 @@ Subcommand:
                          * Current Arm State
 
 #define Section
-
-* #define Hassio 1 -->  1 enables 0 disables Hassio-Openhab support
-* #define HomeKit 0 --> enables homekit topic
-* #define SendAllE0events 1 --> If you need all events set to 1 else 0 
-* #define SendEventDescriptions 1 --> If you need event decriptions set to 1 else 0. Can cause slow downs on heavy systems.
-* #define timezone 2.0 --> current timezone for setdate command.
-* #define mqtt_user         "username" --> mqtt broker username
-* #define mqtt_password     "password" --> mqtt broker password
-* #define Serial_Swap 1  --> 1 uses D7 D8 for RX/TX. 
+ * #define Hassio 1 -->  1 enables 0 disables Hassio-Openhab support
+ * #define HomeKit 0 --> enables homekit topic
+ * #define SendAllE0events 1 --> If you need all events set to 1 else 0 
+ * #define SendEventDescriptions 1 --> If you need event decriptions in the message set to 1 else 0. Can cause slow downs 
+ on heavy systems.
+ * #define timezone 2.0 --> current timezone for setdate command.
+ * #define mqtt_user         "username" --> mqtt broker username
+ * #define mqtt_password     "password" --> mqtt broker password
+ * #define Serial_Swap 1  --> 1 uses D7 D8 for RX/TX. 
 
 
 The incoming message: paradoxdCTL/in
-The 37 byte message is broken down into a json message with "Event Group" and "Sub-group" 
-and one more dummy attribute which is the zone/partition label.
-SEE Events.txt file for all events https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/Events.txt
+The message is broken down into a json message with "event" and "sub_event".
+and one more data attribute which is the zone/partition label.
+
+SEE Events.txt file for all events-sub_events descriptions or just enable SendEventDescriptions to receive in message.
+ https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/Events.txt
 
