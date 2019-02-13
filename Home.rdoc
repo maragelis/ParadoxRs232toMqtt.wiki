@@ -105,5 +105,5 @@ The message is broken down into a json message with "event" and "sub_event".
 and one more data attribute which is the zone/partition label.
 
 SEE Events.txt file for all events-sub_events descriptions or just enable SendEventDescriptions to receive in message.
- https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/Events.txt
+https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/Events.txt
 
