@@ -1,1 +1,0 @@
-Use the node-red.json file to test your panel
