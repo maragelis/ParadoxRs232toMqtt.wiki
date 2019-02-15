@@ -15,10 +15,6 @@ This project is still work in progress it uses a wemos esp8266 to read events of
        [-----| 
        I have used a cross connection to the esp
 
-If you are using RX/TX of wemos just set Serial_Swap to 0 in defines code
-
-https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/sp4000a.jpg
-
 Using wemos and buck converter 
 https://user-images.githubusercontent.com/12981331/52876366-b6339a00-315f-11e9-93ef-690577cf2ecf.png
 
