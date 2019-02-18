@@ -9,7 +9,7 @@ Topics enabled:
   armed_away
   triggered
 
-In hassio:
+((*Hassio*)):
 
 https://www.home-assistant.io/components/binary_sensor.mqtt/
 
