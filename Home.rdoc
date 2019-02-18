@@ -3,9 +3,10 @@
 This project is still work in progress it uses a wemos esp8266 to read events of the serial bus of any Paradox alarm system and send it to Mqtt, it also allows for typical control, arm,disarm,stay,sleep. 
 
 
-{The TX from the alarm panel is connected to Wemos RX ((*or*)) gpio13(D7)}
+The TX from the alarm panel is connected to Wemos RX ((*or*)) gpio13(D7)
+The RX from the alarm panel is connected to Wemos TX ((*or*)) gpio15(D8)
+When using gpio13(D7) and gpio15(D8) set Serial_Swap 1  
 
-{The RX from the alarm panel is connected to Wemos TX ((*or*)) gpio15(D8)}
 
        [-----|    
         | 13V|     
