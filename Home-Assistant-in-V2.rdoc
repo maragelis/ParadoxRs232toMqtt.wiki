@@ -31,7 +31,7 @@ https://www.home-assistant.io/components/alarm_control_panel.mqtt/
  alarm_control_panel:
   platform: mqtt
   state_topic: "paradoxdCTL/hassio/Arm"
-  command_topic:”paradoxCTL/in”
+  command_topic:"paradoxCTL/in"
   payload_disarm: '{"password":"0000","Command":"disarm","Subcommand":"0"}'
   payload_arm_night: '{"password":"0000","Command":"sleep","Subcommand":"0"}'
   payload_arm_home: '{"password":"0000","Command":"stay","Subcommand":"0"}'
