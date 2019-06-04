@@ -17,7 +17,8 @@ When using gpio13(D7) and gpio15(D8) set Serial_Swap 1
        I have used a cross connection to the esp
 
 Using wemos and buck converter 
-https://user-images.githubusercontent.com/12981331/52876366-b6339a00-315f-11e9-93ef-690577cf2ecf.png
+
+https://github.com/maragelis/ParadoxRs232toMqtt/blob/master/photos/wiring.png
 
 
 MQTT Topics are 
